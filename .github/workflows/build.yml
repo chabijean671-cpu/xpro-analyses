@@ -1,0 +1,201 @@
+name: Compiler XPRO analyse
+
+on:
+  push:
+    paths-ignore:
+      - 'pronos.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Préparer le projet
+        run: |
+          set -e
+          ZIP="(aucun : projet à la racine)"
+          if [ -f settings.gradle.kts ]; then
+            SRC="$PWD"
+          else
+            BEST=""
+            BEST_T=0
+            for Z in ./*.zip; do
+              [ -e "$Z" ] || continue
+              T=$(git log -1 --format=%ct -- "$Z")
+              T=${T:-0}
+              echo "Zip trouvé : $Z (envoyé le $(date -u -d "@$T" '+%d/%m/%Y à %H:%M') UTC)"
+              if [ "$T" -ge "$BEST_T" ]; then
+                BEST="$Z"
+                BEST_T="$T"
+              fi
+            done
+            if [ -z "$BEST" ]; then
+              echo "::error::Aucun fichier zip trouvé. Envoyez xpro-analyse-projet-v1.zip à la racine du dépôt."
+              exit 1
+            fi
+            ZIP="$BEST"
+            mkdir -p projet
+            unzip -q -o "$ZIP" -d projet
+            SETTINGS=$(find projet -name settings.gradle.kts | head -n 1)
+            if [ -z "$SETTINGS" ]; then
+              echo "::error::settings.gradle.kts est introuvable dans le zip."
+              exit 1
+            fi
+            SRC="$PWD/$(dirname "$SETTINGS")"
+          fi
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          echo "Zip utilisé : $ZIP"
+          {
+            echo "### Projet utilisé"
+            echo "Zip : $ZIP"
+            if [ -f "$SRC/VERSION-PROJET.txt" ]; then
+              cat "$SRC/VERSION-PROJET.txt"
+            else
+              echo "(pas de fichier de version : c'est un ancien zip)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Relier l'application à votre fichier pronos.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          CFG="$SRC/app/src/main/assets/config.js"
+          if [ ! -f "$CFG" ]; then
+            echo "::error::config.js est introuvable dans le projet."
+            exit 1
+          fi
+          sed -i "s#__REPO__#${GITHUB_REPOSITORY}#g; s#__BRANCH__#${GITHUB_REF_NAME}#g" "$CFG"
+          if grep -q "__REPO__" "$CFG"; then
+            echo "::error::Le dépôt n'a pas pu être inscrit dans config.js."
+            exit 1
+          fi
+          URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_REF_NAME}/pronos.json"
+          PRIVE=$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.private' 2>/dev/null || echo "inconnu")
+          {
+            echo "### Fichier des pronostics"
+            echo "L'application lira : $URL"
+            if [ "$PRIVE" = "true" ]; then
+              echo
+              echo "**Attention : ce dépôt est privé.** L'application ne pourra pas lire pronos.json. Passez le dépôt en Public (Settings, puis Danger Zone, puis Change visibility)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$PRIVE" = "true" ]; then
+            echo "::warning::Dépôt privé : l'application ne pourra pas lire pronos.json. Passez le dépôt en Public."
+          fi
+          echo "Adresse des pronos : $URL"
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Installer Gradle 8.10.2
+        run: |
+          set -e
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.10.2-bin.zip -o "$RUNNER_TEMP/gradle.zip"
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$HOME/gradle-dist"
+          echo "$HOME/gradle-dist/gradle-8.10.2/bin" >> "$GITHUB_PATH"
+
+      - name: Accepter les licences Android
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+
+      - name: Utiliser un miroir de Maven Central (évite l'erreur 429)
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/miroir.gradle" <<'EOF'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories {
+              maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+            }
+            settings.dependencyResolutionManagement.repositories {
+              maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+            }
+          }
+          EOF
+          cat "$HOME/.gradle/init.d/miroir.gradle"
+
+      - name: Compiler l'APK
+        run: |
+          set +e
+          cd "$SRC"
+
+          # Lance Gradle jusqu'à 3 fois si le problème vient du réseau (erreur 429, délai dépassé...).
+          run_gradle() {
+            TRY=1
+            while [ "$TRY" -le 3 ]; do
+              LAST_LOG="$RUNNER_TEMP/build-essai$TRY.log"
+              gradle assembleDebug --no-daemon --console=plain > "$LAST_LOG" 2>&1
+              C=$?
+              if [ "$C" -eq 0 ]; then
+                return 0
+              fi
+              if [ "$TRY" -lt 3 ] && grep -q -E "Too Many Requests|Could not GET|Could not HEAD|timed out|Connection reset|status code 5" "$LAST_LOG"; then
+                echo "::warning::Probleme reseau (essai $TRY sur 3). Nouvelle tentative dans 90 secondes."
+                sleep 90
+              else
+                return "$C"
+              fi
+              TRY=$((TRY + 1))
+            done
+            return "$C"
+          }
+
+          run_gradle
+          CODE=$?
+
+          if [ "$CODE" -ne 0 ]; then
+            {
+              echo "## Erreurs de compilation"
+              echo
+              echo '```'
+              grep -E '^e: ' "$LAST_LOG" | sed -E 's#file://[^ ]*/com/xpro/analyse/##' | head -60
+              sed -n '/What went wrong/,/Try:/p' "$LAST_LOG" | head -25
+              echo '```'
+              echo "### Fin du journal"
+              echo '```'
+              tail -n 40 "$LAST_LOG"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::La compilation a echoue. Les erreurs sont dans le Resume de cette execution et dans les Artifacts."
+            exit 1
+          fi
+
+          cp "$SRC/app/build/outputs/apk/debug/app-debug.apk" "$GITHUB_WORKSPACE/XPRO-analyse.apk"
+
+      - name: Garder les journaux de compilation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux-compilation
+          path: ${{ runner.temp }}/build*.log
+          if-no-files-found: ignore
+
+      - name: Garder l'APK dans les résultats du workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: XPRO-analyse
+          path: XPRO-analyse.apk
+
+      - name: Publier l'APK dans les Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" \
+            "XPRO-analyse.apk" \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "XPRO analyse - version ${{ github.run_number }}" \
+            --notes "Application Android XPRO analyse. Téléchargez le fichier XPRO-analyse.apk ci-dessous, puis installez-le. Pour changer les pronostics, il suffit de remplacer le fichier pronos.json du dépôt : l'application se met à jour toute seule."
