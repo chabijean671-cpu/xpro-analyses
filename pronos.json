@@ -1,25 +1,139 @@
 {
-  "maj": "2026-12-19T19:30:00+01:00",
-  "exemple": true,
+  "maj": "2026-12-20T13:13:00+01:00",
   "jours": [
-    {
-      "date": "2026-12-19",
-      "matchs": [
-        { "heure": "13:30", "championnat": "Premier League", "domicile": "Chelsea", "exterieur": "Everton", "resultat": "Victoire Chelsea", "buts": "+1,5", "tirs": [4, 1] },
-        { "heure": "16:00", "championnat": "La Liga", "domicile": "Valence", "exterieur": "Getafe", "resultat": "1X", "buts": "+1,5", "tirs": [3, 2] },
-        { "heure": "18:30", "championnat": "Serie A", "domicile": "Naples", "exterieur": "Cagliari", "resultat": "Victoire Naples", "buts": "+1,5", "tirs": [5, 1] },
-        { "heure": "21:00", "championnat": "Bundesliga", "domicile": "Leipzig", "exterieur": "Mayence", "resultat": "1X", "buts": "+1,5", "tirs": [4, 2] }
-      ]
-    },
     {
       "date": "2026-12-20",
       "matchs": [
-        { "heure": "15:00", "championnat": "Ligue 1", "domicile": "Lens", "exterieur": "Nantes", "resultat": "1X", "buts": "+1,5", "tirs": [3, 2] },
-        { "heure": "17:30", "championnat": "Premier League", "domicile": "Liverpool", "exterieur": "Wolverhampton", "resultat": "Victoire Liverpool", "buts": "+1,5", "tirs": [5, 1] },
-        { "heure": "21:00", "championnat": "Serie A", "domicile": "Inter", "exterieur": "Vérone", "resultat": "Victoire Inter", "buts": "+1,5", "tirs": [5, 2] }
+        {
+          "heure": "14:00",
+          "domicile": "Rayo",
+          "exterieur": "Málaga",
+          "favori": "Rayo",
+          "victoire": 64.1,
+          "nul": 20.2,
+          "score": "2-1",
+          "buts": "3",
+          "tirs": [
+            "4-6",
+            "2-3"
+          ],
+          "corners": [
+            "5-6",
+            "3-4"
+          ]
+        },
+        {
+          "heure": "15:00",
+          "domicile": "Brighton",
+          "exterieur": "Ipswich",
+          "favori": "Brighton",
+          "victoire": 73.9,
+          "nul": 15.8,
+          "score": "2-0",
+          "buts": "2-3",
+          "tirs": [
+            "5-7",
+            "1-2"
+          ],
+          "corners": [
+            "6-8",
+            "2-3"
+          ]
+        },
+        {
+          "heure": "17:30",
+          "domicile": "Arsenal",
+          "exterieur": "Man United",
+          "favori": "Arsenal",
+          "victoire": 69.9,
+          "nul": 17.1,
+          "score": "2-0",
+          "buts": "2-3",
+          "tirs": [
+            "5-7",
+            "2-3"
+          ],
+          "corners": [
+            "6-8",
+            "2-3"
+          ]
+        },
+        {
+          "heure": "17:30",
+          "domicile": "Union Berlin",
+          "exterieur": "Hoffenheim",
+          "favori": "Hoffenheim",
+          "victoire": 53.4,
+          "nul": 22.3,
+          "score": "1-2",
+          "buts": "3",
+          "tirs": [
+            "3-4",
+            "4-5"
+          ],
+          "corners": [
+            "4-5",
+            "4-5"
+          ]
+        },
+        {
+          "heure": "18:30",
+          "domicile": "Alavés",
+          "exterieur": "Elche",
+          "favori": "Alavés",
+          "victoire": 52.8,
+          "nul": 25.8,
+          "score": "1-0",
+          "buts": "1-2",
+          "tirs": [
+            "3-5",
+            "2-3"
+          ],
+          "corners": [
+            "5-6",
+            "3-4"
+          ]
+        },
+        {
+          "heure": "21:00",
+          "domicile": "Deportivo",
+          "exterieur": "Real Madrid",
+          "favori": "Real Madrid",
+          "victoire": 80.6,
+          "nul": 12.0,
+          "score": "0-2",
+          "buts": "2-3",
+          "tirs": [
+            "1-2",
+            "6-8"
+          ],
+          "corners": [
+            "2-3",
+            "6-8"
+          ]
+        }
       ]
     }
   ],
-  "coupons": [],
+  "coupons": [
+    {
+      "code": "86TEC"
+    },
+    {
+      "code": "7T3EC"
+    },
+    {
+      "code": "TI1EC"
+    },
+    {
+      "code": "89TAC"
+    },
+    {
+      "code": "K8I4C"
+    },
+    {
+      "code": "Y9CE1"
+    }
+  ],
   "annonce": ""
 }
