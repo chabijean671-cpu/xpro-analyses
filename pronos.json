@@ -1,0 +1,25 @@
+{
+  "maj": "2026-12-19T19:30:00+01:00",
+  "exemple": true,
+  "jours": [
+    {
+      "date": "2026-12-19",
+      "matchs": [
+        { "heure": "13:30", "championnat": "Premier League", "domicile": "Chelsea", "exterieur": "Everton", "resultat": "Victoire Chelsea", "buts": "+1,5", "tirs": [4, 1] },
+        { "heure": "16:00", "championnat": "La Liga", "domicile": "Valence", "exterieur": "Getafe", "resultat": "1X", "buts": "+1,5", "tirs": [3, 2] },
+        { "heure": "18:30", "championnat": "Serie A", "domicile": "Naples", "exterieur": "Cagliari", "resultat": "Victoire Naples", "buts": "+1,5", "tirs": [5, 1] },
+        { "heure": "21:00", "championnat": "Bundesliga", "domicile": "Leipzig", "exterieur": "Mayence", "resultat": "1X", "buts": "+1,5", "tirs": [4, 2] }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "matchs": [
+        { "heure": "15:00", "championnat": "Ligue 1", "domicile": "Lens", "exterieur": "Nantes", "resultat": "1X", "buts": "+1,5", "tirs": [3, 2] },
+        { "heure": "17:30", "championnat": "Premier League", "domicile": "Liverpool", "exterieur": "Wolverhampton", "resultat": "Victoire Liverpool", "buts": "+1,5", "tirs": [5, 1] },
+        { "heure": "21:00", "championnat": "Serie A", "domicile": "Inter", "exterieur": "Vérone", "resultat": "Victoire Inter", "buts": "+1,5", "tirs": [5, 2] }
+      ]
+    }
+  ],
+  "coupons": [],
+  "annonce": ""
+}
