@@ -1,88 +1,39 @@
 {
-  "maj": "2026-12-20T13:13:00+01:00",
+  "maj": "2026-12-23T20:41:00+01:00",
   "jours": [
     {
-      "date": "2026-12-20",
+      "date": "2026-12-26",
       "matchs": [
         {
-          "heure": "14:00",
-          "domicile": "Rayo",
-          "exterieur": "Málaga",
-          "favori": "Rayo",
-          "victoire": 64.1,
-          "nul": 20.2,
-          "score": "2-1",
-          "buts": "3",
-          "tirs": [
-            "4-6",
-            "2-3"
+          "heure": "16:00",
+          "domicile": "Ipswich",
+          "exterieur": "Brentford",
+          "proba": [
+            20.0,
+            22.6,
+            57.4
           ],
-          "corners": [
-            "5-6",
-            "3-4"
-          ]
-        },
-        {
-          "heure": "15:00",
-          "domicile": "Brighton",
-          "exterieur": "Ipswich",
-          "favori": "Brighton",
-          "victoire": 73.9,
-          "nul": 15.8,
-          "score": "2-0",
-          "buts": "2-3",
-          "tirs": [
-            "5-7",
-            "1-2"
-          ],
-          "corners": [
-            "6-8",
-            "2-3"
-          ]
-        },
-        {
-          "heure": "17:30",
-          "domicile": "Arsenal",
-          "exterieur": "Man United",
-          "favori": "Arsenal",
-          "victoire": 69.9,
-          "nul": 17.1,
-          "score": "2-0",
-          "buts": "2-3",
-          "tirs": [
-            "5-7",
-            "2-3"
-          ],
-          "corners": [
-            "6-8",
-            "2-3"
-          ]
-        },
-        {
-          "heure": "17:30",
-          "domicile": "Union Berlin",
-          "exterieur": "Hoffenheim",
-          "favori": "Hoffenheim",
-          "victoire": 53.4,
-          "nul": 22.3,
           "score": "1-2",
           "buts": "3",
           "tirs": [
-            "3-4",
+            "2-3",
             "4-5"
           ],
           "corners": [
-            "4-5",
-            "4-5"
-          ]
+            "3-4",
+            "5-6"
+          ],
+          "handicap": "Brentford +0,5 (79,9 %)"
         },
         {
-          "heure": "18:30",
-          "domicile": "Alavés",
-          "exterieur": "Elche",
-          "favori": "Alavés",
-          "victoire": 52.8,
-          "nul": 25.8,
+          "heure": "16:00",
+          "domicile": "Everton",
+          "exterieur": "Sunderland",
+          "proba": [
+            52.4,
+            27.0,
+            20.6
+          ],
           "score": "1-0",
           "buts": "1-2",
           "tirs": [
@@ -92,15 +43,60 @@
           "corners": [
             "5-6",
             "3-4"
-          ]
+          ],
+          "handicap": "Everton +0,5 (79,3 %)"
         },
         {
-          "heure": "21:00",
-          "domicile": "Deportivo",
-          "exterieur": "Real Madrid",
-          "favori": "Real Madrid",
-          "victoire": 80.6,
-          "nul": 12.0,
+          "heure": "16:00",
+          "domicile": "Fulham",
+          "exterieur": "Brighton",
+          "proba": [
+            24.4,
+            25.8,
+            49.8
+          ],
+          "score": "0-1",
+          "buts": "1-2",
+          "tirs": [
+            "2-3",
+            "4-5"
+          ],
+          "corners": [
+            "3-4",
+            "5-6"
+          ],
+          "handicap": "Brighton +0,5 (75,6 %)"
+        },
+        {
+          "heure": "16:00",
+          "domicile": "Tottenham",
+          "exterieur": "Bournemouth",
+          "proba": [
+            42.5,
+            26.8,
+            30.7
+          ],
+          "score": "2-1",
+          "buts": "3",
+          "tirs": [
+            "4-5",
+            "3-4"
+          ],
+          "corners": [
+            "5-6",
+            "4-5"
+          ],
+          "handicap": "Tottenham +0,5 (69,5 %)"
+        },
+        {
+          "heure": "18:30",
+          "domicile": "Hull",
+          "exterieur": "Liverpool",
+          "proba": [
+            17.0,
+            20.6,
+            62.4
+          ],
           "score": "0-2",
           "buts": "2-3",
           "tirs": [
@@ -110,31 +106,34 @@
           "corners": [
             "2-3",
             "6-8"
-          ]
+          ],
+          "handicap": "Liverpool −0,5 (62,6 %)"
+        },
+        {
+          "heure": "21:00",
+          "domicile": "Newcastle",
+          "exterieur": "Man City",
+          "proba": [
+            24.1,
+            23.5,
+            52.4
+          ],
+          "score": "1-2",
+          "buts": "3",
+          "tirs": [
+            "3-4",
+            "4-6"
+          ],
+          "corners": [
+            "3-4",
+            "5-7"
+          ],
+          "handicap": "Man City +0,5 (76,2 %)"
         }
       ]
     }
   ],
-  "coupons": [
-    {
-      "code": "86TEC"
-    },
-    {
-      "code": "7T3EC"
-    },
-    {
-      "code": "TI1EC"
-    },
-    {
-      "code": "89TAC"
-    },
-    {
-      "code": "K8I4C"
-    },
-    {
-      "code": "Y9CE1"
-    }
-  ],
+  "coupons": [],
   "liens": {
     "contact": "https://t.me/calesolo"
   },
