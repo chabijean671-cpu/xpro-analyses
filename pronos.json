@@ -135,5 +135,27 @@
       "code": "Y9CE1"
     }
   ],
+  "liens": {
+    "contact": "https://t.me/calesolo"
+  },
+  "recompenses": {
+    "titre": "Invitez vos camarades, montez de palier",
+    "texte": "Partagez le code promo XPRO40. Chaque ami qui s'inscrit avec votre lien vous rapproche d'une récompense.",
+    "paliers": [
+      {
+        "invites": 3,
+        "lot": "Lot à annoncer"
+      },
+      {
+        "invites": 10,
+        "lot": "Lot à annoncer"
+      },
+      {
+        "invites": 25,
+        "lot": "Lot à annoncer"
+      }
+    ],
+    "regle": "Les invitations sont vérifiées par XPRO analyse sur Telegram avant d'attribuer une récompense."
+  },
   "annonce": ""
 }
