@@ -1,134 +1,71 @@
 {
-  "maj": "2026-12-23T20:41:00+01:00",
+  "maj": "2026-12-27T09:48:00+01:00",
   "jours": [
     {
-      "date": "2026-12-26",
+      "date": "2026-12-27",
       "matchs": [
         {
-          "heure": "16:00",
-          "domicile": "Ipswich",
-          "exterieur": "Brentford",
+          "heure": "15:00",
+          "domicile": "Coventry",
+          "exterieur": "Chelsea",
           "proba": [
-            20.0,
-            22.6,
-            57.4
+            18.7,
+            22.7,
+            58.6
           ],
           "score": "1-2",
           "buts": "3",
           "tirs": [
             "2-3",
-            "4-5"
-          ],
-          "corners": [
-            "3-4",
-            "5-6"
-          ],
-          "handicap": "Brentford +0,5 (79,9 %)"
-        },
-        {
-          "heure": "16:00",
-          "domicile": "Everton",
-          "exterieur": "Sunderland",
-          "proba": [
-            52.4,
-            27.0,
-            20.6
-          ],
-          "score": "1-0",
-          "buts": "1-2",
-          "tirs": [
-            "3-5",
-            "2-3"
-          ],
-          "corners": [
-            "5-6",
-            "3-4"
-          ],
-          "handicap": "Everton +0,5 (79,3 %)"
-        },
-        {
-          "heure": "16:00",
-          "domicile": "Fulham",
-          "exterieur": "Brighton",
-          "proba": [
-            24.4,
-            25.8,
-            49.8
-          ],
-          "score": "0-1",
-          "buts": "1-2",
-          "tirs": [
-            "2-3",
-            "4-5"
-          ],
-          "corners": [
-            "3-4",
-            "5-6"
-          ],
-          "handicap": "Brighton +0,5 (75,6 %)"
-        },
-        {
-          "heure": "16:00",
-          "domicile": "Tottenham",
-          "exterieur": "Bournemouth",
-          "proba": [
-            42.5,
-            26.8,
-            30.7
-          ],
-          "score": "2-1",
-          "buts": "3",
-          "tirs": [
-            "4-5",
-            "3-4"
-          ],
-          "corners": [
-            "5-6",
-            "4-5"
-          ],
-          "handicap": "Tottenham +0,5 (69,5 %)"
-        },
-        {
-          "heure": "18:30",
-          "domicile": "Hull",
-          "exterieur": "Liverpool",
-          "proba": [
-            17.0,
-            20.6,
-            62.4
-          ],
-          "score": "0-2",
-          "buts": "2-3",
-          "tirs": [
-            "1-2",
-            "6-8"
-          ],
-          "corners": [
-            "2-3",
-            "6-8"
-          ],
-          "handicap": "Liverpool −0,5 (62,6 %)"
-        },
-        {
-          "heure": "21:00",
-          "domicile": "Newcastle",
-          "exterieur": "Man City",
-          "proba": [
-            24.1,
-            23.5,
-            52.4
-          ],
-          "score": "1-2",
-          "buts": "3",
-          "tirs": [
-            "3-4",
             "4-6"
           ],
           "corners": [
             "3-4",
             "5-7"
           ],
-          "handicap": "Man City +0,5 (76,2 %)"
+          "handicap": "Chelsea +0,5 (81,5 %)"
+        },
+        {
+          "heure": "17:30",
+          "domicile": "Man United",
+          "exterieur": "Forest",
+          "proba": [
+            46.2,
+            25.4,
+            28.4
+          ],
+          "score": "2-1",
+          "buts": "3",
+          "tirs": [
+            "4-6",
+            "3-4"
+          ],
+          "corners": [
+            "5-7",
+            "3-4"
+          ],
+          "handicap": "Man United +0,5 (71,8 %)"
+        },
+        {
+          "heure": "20:00",
+          "domicile": "Crystal Palace",
+          "exterieur": "Arsenal",
+          "proba": [
+            12.3,
+            18.2,
+            69.5
+          ],
+          "score": "0-2",
+          "buts": "2-3",
+          "tirs": [
+            "2-3",
+            "5-7"
+          ],
+          "corners": [
+            "2-3",
+            "6-8"
+          ],
+          "handicap": "Arsenal −0,5 (69,3 %)"
         }
       ]
     }
